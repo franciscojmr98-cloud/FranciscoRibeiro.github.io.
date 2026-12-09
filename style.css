@@ -1,0 +1,615 @@
+/*
+    ============================================================
+    VERSÃO CORRIGIDA – comentários em português para aprenderes.
+    "CORRIGIDO" = havia um problema. "NOVO" = coisa que não existia.
+    ============================================================
+*/
+
+
+/* ---------- VARIÁVEIS ----------
+   NOVO: em vez de repetir #38bdf8 dez vezes, guardamos as cores
+   numa variável. Se quiseres mudar a cor principal, mudas só aqui. */
+
+:root {
+    --fundo: #0f172a;
+    --fundo-cartao: #1e293b;
+    --borda: #334155;
+    --texto: #e2e8f0;
+    --texto-suave: #94a3b8;
+    --destaque: #38bdf8;
+    --altura-header: 90px;
+}
+
+
+/* ---------- ALLGEMEIN ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+/* CORRIGIDO: scroll-behavior estava em "*" (todos os elementos).
+   Só faz sentido no <html>, que é quem faz o scroll da página. */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+/* NOVO: as imagens nunca ficam mais largas que o ecrã. */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* NOVO: contorno bem visível para quem navega com a tecla Tab.
+   :focus-visible só aparece com teclado, não com clique do rato. */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--destaque);
+    outline-offset: 3px;
+}
+
+/* NOVO: esconde texto visualmente, mas o leitor de ecrã continua a lê-lo.
+   Usado no botão do menu ("Menü öffnen"). */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* NOVO: link "Zum Inhalt springen". Fica fora do ecrã até receber foco. */
+.skip-link {
+    position: absolute;
+    left: 10px;
+    top: -60px;
+    padding: 10px 16px;
+    background: var(--destaque);
+    color: var(--fundo);
+    font-weight: bold;
+    border-radius: 6px;
+    z-index: 2000;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+
+/* ---------- HEADER ---------- */
+
+header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: var(--fundo);
+    border-bottom: 1px solid var(--fundo-cartao);
+    z-index: 1000;
+}
+
+/* A classe .logo já existia, mas nenhum elemento a usava. Agora é o nome no header. */
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--destaque);
+    text-decoration: none;
+}
+
+nav a {
+    color: var(--texto);
+    text-decoration: none;
+    margin-left: 25px;
+    /* CORRIGIDO: "transition: 0.3s" animava TODAS as propriedades.
+       Dizer qual é mais claro e mais leve para o browser. */
+    transition: color 0.3s;
+}
+
+/* NOVO: a classe "aktiv" é posta pelo script.js no link da secção
+   que está no ecrã, para saberes onde estás. */
+nav a:hover,
+nav a.aktiv {
+    color: var(--destaque);
+}
+
+/* O botão do menu só aparece no telemóvel (ver @media no fim). */
+.menu-button {
+    display: none;
+    background: none;
+    border: 2px solid var(--borda);
+    border-radius: 8px;
+    color: var(--texto);
+    font-size: 24px;
+    line-height: 1;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+
+/* ---------- SECÇÕES ---------- */
+
+section {
+    padding: 100px 10%;
+    /* NOVO: o header é "sticky" e tapava o título quando se clicava
+       num link do menu. Isto deixa um espaço do tamanho do header. */
+    scroll-margin-top: var(--altura-header);
+}
+
+.titel {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 60px;
+}
+
+
+/* ---------- HERO ---------- */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+
+    /*
+        NOVO: imagem de escritório no fundo.
+        "background" pode ter várias camadas separadas por vírgula.
+        A PRIMEIRA fica por cima: um gradiente escuro, quase opaco à
+        esquerda (onde está o texto) e mais transparente à direita
+        (onde se vê a foto). Sem ele o texto branco seria difícil de ler.
+        A SEGUNDA camada é a foto.
+        Se a foto não existir, o browser ignora-a e fica só o gradiente.
+    */
+    background:
+        linear-gradient(
+            90deg,
+            rgba(15, 23, 42, 0.96) 0%,
+            rgba(15, 23, 42, 0.85) 45%,
+            rgba(23, 37, 84, 0.55) 100%
+        ),
+        url("bilder/buero.jpg");
+
+    /* cover = a foto enche a área toda, cortando o que sobrar.
+       center = o corte é feito à volta do centro da foto. */
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-text {
+    max-width: 800px;
+}
+
+.kleiner-text {
+    color: var(--destaque);
+    font-weight: bold;
+}
+
+/* NOVO: clamp(mínimo, ideal, máximo) faz o tamanho do texto acompanhar
+   a largura do ecrã. Assim não precisamos de mudar no @media. */
+.hero h1 {
+    font-size: clamp(36px, 7vw, 60px);
+    margin: 10px 0;
+    line-height: 1.15;
+}
+
+.hero h2 {
+    font-size: clamp(21px, 3.5vw, 30px);
+    color: var(--texto-suave);
+}
+
+.hero p {
+    font-size: 19px;
+    max-width: 650px;
+}
+
+
+/* ---------- BOTÕES ---------- */
+
+/* Esta classe já existia, mas não havia nenhum <div class="buttons"> no HTML.
+   Agora há. Usamos flex com gap para os botões quebrarem linha bem no telemóvel. */
+.buttons {
+    margin-top: 35px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.kontakt .buttons {
+    justify-content: center;
+}
+
+.button {
+    display: inline-block;
+    padding: 14px 25px;
+    background-color: var(--destaque);
+    color: var(--fundo);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    /* Borda transparente para os dois tipos de botão terem o mesmo tamanho. */
+    border: 2px solid var(--destaque);
+    /* margin-right foi removido: o "gap" do .buttons trata do espaço. */
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+.button-zwei {
+    background-color: transparent;
+    color: var(--destaque);
+}
+
+
+/* ---------- ÜBER MICH ---------- */
+
+.ueber-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+}
+
+.profilbild img {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--destaque);
+}
+
+.ueber-text {
+    max-width: 600px;
+}
+
+.ueber-text h3 {
+    font-size: 28px;
+    color: var(--destaque);
+}
+
+
+/* ---------- LEBENSLAUF (NOVO) ---------- */
+
+/* Duas colunas no computador, uma no telemóvel (auto-fit faz isso sozinho). */
+.lebenslauf-spalten {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 50px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.lebenslauf-spalten h3 {
+    color: var(--destaque);
+    font-size: 26px;
+}
+
+/* Linha do tempo: uma linha vertical à esquerda com um ponto por item. */
+.zeitleiste {
+    list-style: none;
+    margin: 0 0 40px;
+    padding: 0 0 0 24px;
+    border-left: 2px solid var(--borda);
+}
+
+.zeitleiste li {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+/* ::before cria um "elemento extra" só com CSS: aqui, o ponto azul. */
+.zeitleiste li::before {
+    content: "";
+    position: absolute;
+    left: -32px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--destaque);
+}
+
+.zeitleiste h4 {
+    margin: 2px 0;
+    font-size: 19px;
+}
+
+.zeitleiste p {
+    margin: 2px 0;
+}
+
+.zeit {
+    color: var(--destaque);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.ort {
+    color: var(--texto-suave);
+}
+
+.sprachen {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 20px;
+}
+
+.sprachen dt {
+    font-weight: bold;
+}
+
+.sprachen dd {
+    margin: 0;
+    color: var(--texto-suave);
+}
+
+
+/* Lista de pontos fortes: em vez de bolinhas, um visto ✓ azul. */
+.staerken {
+    list-style: none;
+    padding: 0;
+}
+
+.staerken li {
+    margin-bottom: 6px;
+}
+
+.staerken li::before {
+    content: "✓ ";
+    color: var(--destaque);
+    font-weight: bold;
+}
+
+
+/* ---------- KARTEN ---------- */
+
+/* Os cartões agora são <ul>/<li>. Tiramos as bolinhas e o espaço padrão da lista. */
+.karten {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    /* min(250px, 100%) evita que o cartão saia do ecrã em telemóveis muito estreitos. */
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    gap: 25px;
+}
+
+.karte {
+    background-color: var(--fundo-cartao);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid var(--borda);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+/* MUDANÇA: o cartão subia 8px e parecia clicável sem ser.
+   Agora só sobe um pouco e muda a cor da borda: efeito mais discreto. */
+.karte:hover {
+    transform: translateY(-4px);
+    border-color: var(--destaque);
+}
+
+.karte h3 {
+    color: var(--destaque);
+    font-size: 22px;
+    margin-top: 0;
+}
+
+
+/* ---------- PROJEKTE ---------- */
+
+#projekte {
+    background-color: #111827;
+}
+
+/* MUDANÇA: flex em coluna permite empurrar as tags para o fundo do cartão,
+   assim ficam alinhadas em todos os cartões, mesmo com textos de tamanhos diferentes. */
+.projekt {
+    display: flex;
+    flex-direction: column;
+}
+
+.schritte {
+    padding-left: 20px;
+    margin: 0 0 20px;
+    color: var(--texto-suave);
+}
+
+.schritte li {
+    margin-bottom: 4px;
+}
+
+/* margin-top: auto = "ocupa todo o espaço livre por cima de mim". */
+.tags {
+    list-style: none;
+    padding: 0;
+    margin: auto 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags li {
+    font-size: 13px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--destaque);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+
+/* ---------- KONTAKT ---------- */
+
+.kontakt {
+    text-align: center;
+    background: linear-gradient(135deg, #172554, var(--fundo));
+}
+
+.kontakt h2 {
+    font-size: 40px;
+}
+
+.kontakt p {
+    margin-bottom: 30px;
+}
+
+
+/* ---------- FOOTER ---------- */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background-color: #020617;
+    /* CORRIGIDO: #64748b tinha contraste 4,2:1 (mínimo recomendado 4,5:1).
+       #94a3b8 fica com cerca de 7,9:1, fácil de ler. */
+    color: var(--texto-suave);
+}
+
+
+/* ---------- BOTÃO "NACH OBEN" (NOVO) ---------- */
+
+.nach-oben {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--destaque);
+    color: var(--fundo);
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    /* Escondido até o script.js pôr a classe "sichtbar". */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.nach-oben.sichtbar {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+/* ---------- TELEMÓVEL ---------- */
+
+@media (max-width: 750px) {
+
+    /* MUDANÇA: em vez de empilhar logo e menu, usamos o botão ☰. */
+    .menu-button {
+        display: block;
+    }
+
+    /* O menu fica escondido por baixo do header até se clicar em ☰. */
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--fundo);
+        border-bottom: 1px solid var(--fundo-cartao);
+        padding: 10px 8%;
+    }
+
+    /* O script.js põe a classe "offen" no <nav> quando se clica em ☰. */
+    nav.offen {
+        display: flex;
+    }
+
+    nav a {
+        margin: 0;
+        padding: 12px 0;
+    }
+
+    /* Menos espaço à volta das secções: num ecrã pequeno cada pixel conta. */
+    section {
+        padding: 60px 6%;
+    }
+
+    .hero {
+        padding: 60px 6%;
+        min-height: auto;
+        /* No telemóvel o texto ocupa a largura toda,
+           por isso escurecemos a foto por igual. */
+        background:
+            linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)),
+            url("bilder/buero.jpg") center / cover;
+    }
+
+    .titel {
+        font-size: 30px;
+        margin-bottom: 40px;
+    }
+
+    .ueber-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .profilbild img {
+        width: 200px;
+        height: 200px;
+    }
+
+    /* Textos longos centrados cansam a leitura: os parágrafos ficam à esquerda. */
+    .ueber-text p {
+        text-align: left;
+    }
+}
+
+
+/* ---------- MENOS MOVIMENTO (NOVO) ----------
+   Algumas pessoas ficam enjoadas com animações e desligam-nas no sistema.
+   Esta regra respeita essa escolha. */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+
+    .button:hover,
+    .karte:hover {
+        transform: none;
+    }
+}
+
+
+/* NOVO: crédito da foto, pequeno e discreto. */
+.foto-credit {
+    font-size: 13px;
+}
+
+.foto-credit a {
+    color: var(--texto-suave);
+}
+
+
+/* NOVO: com 4 projetos, 3 colunas deixavam 1 cartão sozinho na última linha.
+   Com cartões de no mínimo 400px cabem só 2 por linha: fica 2 + 2. */
+#projekte .karten {
+    grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+}
