@@ -1,91 +1,54 @@
 <!DOCTYPE html>
 <html lang="de">
 
-<!--
-    ============================================================
-    VERSÃO CORRIGIDA – comentários em português para aprenderes.
-    Os comentários HTML (<!- - ... - ->) não aparecem no site,
-    por isso podes deixá-los ou apagá-los quando quiseres.
-    ============================================================
--->
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- NOVO: a "description" é o texto que o Google mostra por baixo do título. -->
     <meta name="description" content="Francisco Ribeiro – Lebenslauf und Projekte im Bereich ICT: Windows, Hardware, Netzwerk und Support.">
 
     <title>Francisco Ribeiro – Informatikspezialist</title>
 
     <link rel="stylesheet" href="style.css">
 
-    <!--
-        CORRIGIDO: o script estava entre </head> e <body>, onde nada pode ficar.
-        Agora está dentro do <head> com "defer": o browser descarrega o ficheiro
-        logo, mas só o executa quando o HTML todo já foi lido. Assim o JS
-        consegue encontrar os elementos da página.
-    -->
     <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!--
-        NOVO: link "saltar para o conteúdo". Fica escondido e só aparece
-        quando alguém navega com a tecla Tab. Ajuda quem não usa rato.
-    -->
     <a href="#inhalt" class="skip-link">Zum Inhalt springen</a>
 
     <header>
-        <!--
-            CORRIGIDO: antes era um <h1>. Uma página deve ter só UM <h1>
-            (o título principal, que está no hero). Aqui usamos um link
-            com a classe "logo", que já existia no CSS mas não era usada.
-        -->
         <a href="#start" class="logo">Francisco Ribeiro</a>
 
-        <!--
-            NOVO: botão do menu para telemóvel ("hambúrguer").
-            aria-expanded diz aos leitores de ecrã se o menu está aberto.
-            O script.js muda este valor quando se clica.
-        -->
         <button class="menu-button" aria-expanded="false" aria-controls="hauptmenu">
             <span aria-hidden="true">☰</span>
             <span class="visually-hidden">Menü öffnen</span>
         </button>
 
-        <!-- aria-label dá um nome ao menu para leitores de ecrã. -->
         <nav id="hauptmenu" aria-label="Hauptmenü">
             <a href="#start">Start</a>
             <a href="#ueber">Über mich</a>
             <a href="#lebenslauf">Lebenslauf</a>
             <a href="#kenntnisse">Kenntnisse</a>
-            <!-- CORRIGIDO: este link estava solto no meio da página. -->
             <a href="#projekte">Projekte</a>
             <a href="#kontakt">Kontakt</a>
         </nav>
     </header>
 
-    <!-- CORRIGIDO: apagado o segundo <head> que estava aqui. -->
 
-    <!-- id="inhalt" é o destino do link "saltar para o conteúdo". -->
     <main id="inhalt">
 
-        <!-- START -->
         <section id="start" class="hero">
 
             <div class="hero-text">
 
                 <p class="kleiner-text">Willkommen auf meiner Website</p>
 
-                <!-- Este é agora o ÚNICO <h1> da página. -->
                 <h1>Hallo, ich bin Francisco.</h1>
 
-                <!--
-                    NOVO: a primeira coisa que um recrutador deve ler é
-                    o que tu procuras. Por isso está logo aqui em cima.
-                -->
                 <h2>Ich suche eine Lehrstelle in der Informatik ab Sommer 2027.</h2>
 
                 <p>
@@ -94,11 +57,6 @@
                     Analysieren und Lösen technischer Probleme.
                 </p>
 
-                <!--
-                    CORRIGIDO: o </div> a mais desapareceu. Os botões estão
-                    agora dentro de <div class="buttons">, por isso o estilo
-                    .buttons do CSS finalmente funciona.
-                -->
                 <div class="buttons">
                     <a href="#ueber" class="button">Mehr über mich</a>
                     <a href="#kontakt" class="button button-zwei">Kontakt</a>
@@ -109,7 +67,6 @@
         </section>
 
 
-        <!-- ÜBER MICH -->
         <section id="ueber">
 
             <h2 class="titel">Über mich</h2>
@@ -117,17 +74,12 @@
             <div class="ueber-container">
 
                 <div class="profilbild">
-                    <!--
-                        width/height dizem ao browser o tamanho antes de a imagem
-                        carregar, para a página não "saltar".
-                    -->
                     <img src="bilder/meinbild.jpg" alt="Porträt von Francisco Ribeiro" width="280" height="280">
                 </div>
 
                 <div class="ueber-text">
                     <h3>Mein Weg in die ICT</h3>
 
-                    <!-- Textos baseados na tua carta de motivação. -->
                     <p>
                         Mein beruflicher Weg in die ICT ist vielleicht etwas ungewöhnlich.
                         Ursprünglich habe ich die Lehre als Carrossier Lackiererei EFZ
@@ -157,17 +109,6 @@
         </section>
 
 
-        <!--
-            ============================================================
-            NOVO: LEBENSLAUF (currículo), com os dados do teu CV.
-            Usamos <ol> (lista ordenada) porque é uma linha do tempo,
-            e <time datetime="AAAA-MM"> para as datas: o leitor vê
-            "09.2026", mas o computador percebe que é setembro de 2026.
-            PRIVACIDADE: de propósito NÃO estão aqui a morada, o telefone,
-            a data de nascimento nem os motivos da mudança de profissão.
-            Isso fica só no CV em PDF que envias às empresas.
-            ============================================================
-        -->
         <section id="lebenslauf">
 
             <h2 class="titel">Lebenslauf</h2>
@@ -229,7 +170,6 @@
                             <p class="zeit"><time datetime="2016">2016</time> – <time datetime="2020">2020</time></p>
                             <h4>Carrossier Lackiererei EFZ</h4>
                             <p class="ort">Manganiello AG, Hüttwilen</p>
-                            <!-- <strong> = importante. Uma distinção merece destaque! -->
                             <p><strong>Lehrabschluss mit Auszeichnung</strong></p>
                         </li>
                         <li>
@@ -250,7 +190,6 @@
                     </ol>
 
                     <h3>Sprachen</h3>
-                    <!-- <dl> = lista de definições: ideal para "nome → valor". -->
                     <dl class="sprachen">
                         <dt>Portugiesisch</dt>
                         <dd>Muttersprache</dd>
@@ -277,22 +216,14 @@
         </section>
 
 
-        <!-- KENNTNISSE -->
         <section id="kenntnisse">
 
             <h2 class="titel">Meine ICT-Kenntnisse</h2>
 
-            <!--
-                MUDANÇA: os cartões passaram de <div> para <ul>/<li>.
-                Uma lista diz ao leitor de ecrã "6 itens", o que ajuda a orientar.
-                Os emojis estão num <span aria-hidden="true"> para não serem
-                lidos em voz alta ("computador portátil Windows").
-            -->
             <ul class="karten">
 
                 <li class="karte">
                     <h3><span aria-hidden="true">💻</span> Windows</h3>
-                    <!-- CORRIGIDO: a frase estava cortada ("Windows-PCs und "). -->
                     <p>Installation und Einrichtung von Windows-PCs und Benutzerkonten.</p>
                 </li>
 
@@ -326,16 +257,6 @@
         </section>
 
 
-        <!-- PROJEKTE -->
-        <!--
-            MELHORADO: cada projeto tem agora:
-              - uma frase curta (o quê)
-              - uma lista de passos (como fizeste: é isto que mostra competência)
-              - "tags" com as tecnologias usadas
-            ATENÇÃO: os passos são os habituais para este tipo de trabalho.
-            Confirma que correspondem ao que TU fizeste e ajusta se for preciso.
-            Numa entrevista podem perguntar-te sobre cada um!
-        -->
         <section id="projekte">
 
             <h2 class="titel">Meine Projekte</h2>
@@ -350,7 +271,6 @@
                         <li>Software installieren und Benutzer einrichten</li>
                         <li>Funktion testen und an Benutzer übergeben</li>
                     </ul>
-                    <!-- Uma lista de "tags". aria-label explica ao leitor de ecrã o que é. -->
                     <ul class="tags" aria-label="Verwendete Technologien">
                         <li>Windows</li><li>Hardware</li><li>Support</li>
                     </ul>
@@ -400,7 +320,6 @@
         </section>
 
 
-        <!-- KONTAKT -->
         <section id="kontakt" class="kontakt">
 
             <h2>Kontakt</h2>
@@ -409,13 +328,6 @@
 
             <div class="buttons">
                 <a href="mailto:franciscojmr98@gmail.com" class="button">E-Mail senden</a>
-                <!--
-                    NOVO: botão para descarregar o CV.
-                    "download" faz o browser guardar o ficheiro em vez de o abrir.
-                    PRIVACIDADE: este PDF é uma versão para a internet, SEM morada,
-                    telefone nem data de nascimento. A versão completa só a
-                    envias diretamente às empresas.
-                -->
                 <a href="Lebenslauf_Francisco_Ribeiro.pdf" class="button button-zwei" download>Lebenslauf (PDF)</a>
             </div>
 
@@ -425,15 +337,12 @@
 
 
     <footer>
-        <!-- O ano é preenchido pelo script.js, assim nunca fica desatualizado. -->
         <p>© <span id="jahr">2026</span> Francisco Ribeiro</p>
         <p>Erstellt mit HTML, CSS und JavaScript</p>
-        <!-- Dar crédito ao fotógrafo não é obrigatório no Unsplash, mas é simpático. -->
         <p class="foto-credit">Titelbild: tommao wang auf <a href="https://unsplash.com/photos/people-working-at-computers-in-a-modern-office-Ds5FesTkKhk">Unsplash</a></p>
     </footer>
 
 
-    <!-- NOVO: botão "voltar ao topo". O script.js mostra-o quando desces a página. -->
     <a href="#start" class="nach-oben" aria-label="Nach oben">↑</a>
 
 </body>
