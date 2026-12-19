@@ -1,0 +1,904 @@
+/*
+    ============================================================
+    style.css – O DESIGN DO SITE V3
+
+    Partes:
+      1. Variáveis (cores) – tema escuro e tema claro
+      2. Base
+      3. Header
+      4. Hero (página inicial)
+      5. Secções e cartões
+      6. Projetos + janela
+      7. Rede
+      8. Terminal
+      9. Percurso
+     10. Contacto e footer
+     11. Animações
+     12. Telemóvel (media queries)
+    ============================================================
+*/
+
+
+/* ---------- 1. VARIÁVEIS ----------
+   Todas as cores estão aqui. O tema claro só troca os valores:
+   o resto do CSS usa var(--nome) e muda sozinho. */
+
+:root,
+[data-theme="dark"] {
+    --bg: #0b1120;
+    --bg-2: #111a2e;
+    --karte: #131d33;
+    --karte-hover: #18243f;
+    --rand: #23314f;
+    --text: #e2e8f0;
+    --text-2: #94a3b8;
+    --akzent: #38bdf8;          /* azul principal */
+    --akzent-2: #2563eb;        /* azul mais escuro */
+    --gruen: #22c55e;
+    --rot: #f87171;
+    --gelb: #fbbf24;
+    --term-bg: #0a0f1c;
+    --schatten: 0 10px 30px rgba(0, 0, 0, .35);
+    --glow: 0 0 0 1px rgba(56, 189, 248, .35), 0 10px 40px rgba(56, 189, 248, .15);
+    color-scheme: dark;         /* barras de scroll e formulários escuros */
+}
+
+[data-theme="light"] {
+    --bg: #f5f7fb;
+    --bg-2: #eaf0f8;
+    --karte: #ffffff;
+    --karte-hover: #f1f6fd;
+    --rand: #d6deeb;
+    --text: #0f172a;
+    --text-2: #475569;
+    --akzent: #0369a1;          /* azul mais escuro para ter contraste no fundo claro */
+    --akzent-2: #1d4ed8;
+    --gruen: #15803d;
+    --rot: #dc2626;
+    --gelb: #b45309;
+    --term-bg: #0f172a;         /* o terminal fica escuro nos dois temas */
+    --schatten: 0 8px 24px rgba(15, 23, 42, .08);
+    --glow: 0 0 0 1px rgba(3, 105, 161, .3), 0 10px 30px rgba(3, 105, 161, .12);
+    color-scheme: light;
+}
+
+:root {
+    --header-h: 72px;
+    --radius: 14px;
+    --font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --mono: "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+}
+
+
+/* ---------- 2. BASE ---------- */
+
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    /* Ao saltar para uma secção, deixa espaço para o header fixo. */
+    scroll-padding-top: var(--header-h);
+}
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background-color .3s, color .3s;   /* troca de tema suave */
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--akzent); }
+
+h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 .5em; }
+
+code { font-family: var(--mono); font-size: .9em; color: var(--akzent); }
+
+button { font: inherit; cursor: pointer; }
+
+/* Contorno bem visível para quem usa a tecla Tab */
+:focus-visible {
+    outline: 3px solid var(--akzent);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 2000;
+    padding: 10px 16px;
+    background: var(--akzent);
+    color: var(--bg);
+    font-weight: 700;
+    border-radius: 8px;
+}
+.skip-link:focus { top: 12px; }
+
+
+/* ---------- 3. HEADER ---------- */
+
+.kopf {
+    position: fixed;            /* fica sempre em cima */
+    inset: 0 0 auto 0;
+    z-index: 1000;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 5%;
+    /* fundo semitransparente + desfoque = efeito "vidro" */
+    background: color-mix(in srgb, var(--bg) 75%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s, box-shadow .3s;
+}
+
+/* Classe posta pelo JS quando desces a página */
+.kopf.gescrollt {
+    border-bottom-color: var(--rand);
+    box-shadow: var(--schatten);
+}
+
+.logo {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+}
+.logo-prompt { color: var(--akzent); }
+.cursor { color: var(--akzent); animation: blinken 1s steps(1) infinite; }
+
+nav { display: flex; gap: 4px; }
+
+nav a {
+    color: var(--text-2);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: .95rem;
+    transition: color .2s, background-color .2s;
+}
+nav a:hover,
+nav a.aktiv {
+    color: var(--akzent);
+    background: color-mix(in srgb, var(--akzent) 10%, transparent);
+}
+
+.werkzeuge { display: flex; align-items: center; gap: 8px; }
+
+.sprachwahl {
+    display: flex;
+    border: 1px solid var(--rand);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.sprachwahl button {
+    background: none;
+    border: 0;
+    color: var(--text-2);
+    padding: 5px 9px;
+    font-size: .8rem;
+    font-weight: 600;
+}
+.sprachwahl button[aria-pressed="true"] {
+    background: var(--akzent);
+    color: var(--bg);
+}
+
+.theme-button,
+.menu-button {
+    background: var(--karte);
+    border: 1px solid var(--rand);
+    color: var(--text);
+    width: 38px;
+    height: 34px;
+    border-radius: 8px;
+}
+
+/* Mostrar só o ícone certo: no escuro mostra o sol (para mudar para claro) */
+[data-theme="dark"] .icon-mond,
+[data-theme="light"] .icon-sonne { display: none; }
+
+.menu-button { display: none; }   /* só aparece no telemóvel */
+
+
+/* ---------- 4. HERO ---------- */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    padding: calc(var(--header-h) + 40px) 5% 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Fundo: grelha fina + duas "luzes" azuis que se mexem devagar. */
+.hero-hintergrund {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(600px circle at 15% 20%, color-mix(in srgb, var(--akzent-2) 22%, transparent), transparent 60%),
+        radial-gradient(500px circle at 85% 70%, color-mix(in srgb, var(--akzent) 18%, transparent), transparent 60%),
+        linear-gradient(var(--rand) 1px, transparent 1px) 0 0 / 48px 48px,
+        linear-gradient(90deg, var(--rand) 1px, transparent 1px) 0 0 / 48px 48px;
+    /* a máscara faz a grelha desaparecer nas bordas */
+    mask-image: radial-gradient(ellipse at center, #000 40%, transparent 80%);
+    opacity: .55;
+    animation: schweben 18s ease-in-out infinite alternate;
+}
+
+.hero-inhalt {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 60px;
+    max-width: 1150px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border: 1px solid color-mix(in srgb, var(--gruen) 40%, transparent);
+    background: color-mix(in srgb, var(--gruen) 10%, transparent);
+    color: var(--gruen);
+    border-radius: 999px;
+    font-size: .9rem;
+    font-weight: 600;
+    margin: 0 0 20px;
+    animation: einblenden .6s ease both;
+}
+
+.status-punkt {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gruen);
+    animation: puls 2s infinite;
+}
+
+.hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4.4rem);   /* clamp = mínimo, ideal, máximo */
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+    animation: einblenden .6s .1s ease both;
+}
+
+.hero-rolle {
+    font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+    font-weight: 600;
+    margin: 0 0 18px;
+    /* texto com degradé azul */
+    background: linear-gradient(90deg, var(--akzent), var(--akzent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: einblenden .6s .2s ease both;
+}
+
+.hero-beschreibung {
+    color: var(--text-2);
+    font-size: 1.1rem;
+    max-width: 560px;
+    margin: 0 0 32px;
+    animation: einblenden .6s .3s ease both;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    animation: einblenden .6s .4s ease both;
+}
+.buttons.zentriert { justify-content: center; }
+
+.button {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--akzent), var(--akzent-2));
+    color: #fff;
+    border: 1px solid transparent;
+    transition: transform .2s, box-shadow .2s;
+}
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--akzent) 35%, transparent);
+}
+.button-rahmen {
+    background: transparent;
+    color: var(--akzent);
+    border-color: var(--akzent);
+}
+.button-text {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--rand);
+}
+
+/* Foto com anel animado */
+.hero-foto {
+    position: relative;
+    justify-self: center;
+    width: min(340px, 80vw);
+    aspect-ratio: 1;
+    animation: einblenden .8s .3s ease both;
+}
+.hero-foto img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid var(--bg);
+}
+.foto-ring {
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    /* conic-gradient = degradé à volta de um círculo */
+    background: conic-gradient(var(--akzent), var(--akzent-2), transparent 60%, var(--akzent));
+    animation: drehen 8s linear infinite;
+    filter: drop-shadow(0 0 20px color-mix(in srgb, var(--akzent) 50%, transparent));
+}
+
+.fakten {
+    list-style: none;
+    padding: 0;
+    margin: 70px auto 0;
+    max-width: 1150px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+.fakten li {
+    background: color-mix(in srgb, var(--karte) 80%, transparent);
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    animation: einblenden .6s .6s ease both;
+}
+.fakten strong {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--akzent);
+    font-family: var(--mono);
+}
+.fakten span { color: var(--text-2); font-size: .9rem; }
+
+
+/* ---------- 5. SECÇÕES E CARTÕES ---------- */
+
+.abschnitt {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 100px 5%;
+}
+
+.abschnitt-nummer {
+    font-family: var(--mono);
+    color: var(--akzent);
+    margin: 0 0 6px;
+}
+.abschnitt-nummer::before { content: "// "; opacity: .6; }
+
+.titel { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
+
+.abschnitt-intro {
+    color: var(--text-2);
+    max-width: 680px;
+    margin: 0 0 36px;
+}
+
+.karte {
+    background: var(--karte);
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+
+.badge {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--akzent) 14%, transparent);
+    color: var(--akzent);
+}
+.badge-praktikum {
+    background: color-mix(in srgb, var(--gruen) 14%, transparent);
+    color: var(--gruen);
+}
+
+.tags {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.tags li {
+    font-family: var(--mono);
+    font-size: .75rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--rand);
+    color: var(--text-2);
+}
+
+
+/* ---------- 6. PROJETOS ---------- */
+
+.filter { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+.filter button {
+    background: var(--karte);
+    border: 1px solid var(--rand);
+    color: var(--text-2);
+    padding: 6px 16px;
+    border-radius: 999px;
+}
+.filter button.aktiv {
+    border-color: var(--akzent);
+    color: var(--akzent);
+}
+
+/* Caixa "este site é um projeto em evolução" */
+.laufend {
+    margin: 0 0 24px;
+    padding: 14px 18px;
+    border: 1px dashed color-mix(in srgb, var(--gelb) 60%, transparent);
+    background: color-mix(in srgb, var(--gelb) 8%, transparent);
+    border-radius: var(--radius);
+    color: var(--text-2);
+}
+.laufend strong { color: var(--text); }
+.version {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: .8rem;
+    color: var(--gelb);
+}
+
+.projekt-gitter {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    /* auto-fill + minmax = quantas colunas couberem, cada uma com pelo menos 250px */
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 18px;
+}
+
+.projekt-button {
+    width: 100%;
+    height: 100%;
+    text-align: left;
+    color: var(--text);
+    background: var(--karte);
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    transition: transform .25s, box-shadow .25s, border-color .25s, background-color .25s;
+}
+.projekt-button:hover {
+    transform: translateY(-4px);
+    border-color: var(--akzent);
+    background: var(--karte-hover);
+    box-shadow: var(--glow);
+}
+.projekt-button h3 { font-size: 1.15rem; margin-top: 14px; }
+.projekt-button p { color: var(--text-2); margin: 0; font-size: .95rem; }
+.projekt-button .tags { margin-bottom: 16px; }
+
+.badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.badge-aktuell {
+    background: color-mix(in srgb, var(--gelb) 16%, transparent);
+    color: var(--gelb);
+}
+.projekt-kopf { display: flex; justify-content: space-between; align-items: center; }
+.projekt-icon { font-size: 2rem; }
+.projekt-icon.gross { font-size: 2.6rem; }
+
+.mehr {
+    margin-top: auto;           /* empurra para o fundo do cartão */
+    color: var(--akzent);
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+/* Janela de detalhes (<dialog>) */
+dialog {
+    width: min(720px, 92vw);
+    max-height: 88vh;
+    padding: 32px;
+    border: 1px solid var(--rand);
+    border-radius: 18px;
+    background: var(--karte);
+    color: var(--text);
+    box-shadow: var(--schatten);
+}
+dialog[open] { animation: aufklappen .25s ease; }
+dialog::backdrop {
+    background: rgba(2, 6, 23, .7);
+    backdrop-filter: blur(4px);
+}
+
+.dialog-zu {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--rand);
+    background: var(--bg-2);
+    color: var(--text);
+}
+.dialog-kopf { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.dialog-kopf h3 { margin: 0; font-size: 1.6rem; }
+.dialog-block { margin-bottom: 18px; }
+.dialog-block h4 { color: var(--akzent); font-size: 1rem; margin-bottom: 6px; }
+.dialog-block p { margin: 0; }
+.dialog-paar { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.dialog-paar .dialog-block { margin: 0; padding: 14px; border-radius: 10px; }
+.gelernt { background: color-mix(in srgb, var(--gruen) 10%, transparent); }
+.gelernt h4 { color: var(--gruen); }
+.lernen { background: color-mix(in srgb, var(--akzent) 10%, transparent); }
+.lernziele { margin: 0; padding-left: 18px; }
+.dialog-bilder { display: grid; gap: 10px; margin-bottom: 18px; }
+.dialog-bilder img { border-radius: 10px; border: 1px solid var(--rand); }
+
+.schritte { margin: 0; padding-left: 20px; }
+.schritte li { margin: 4px 0; }
+
+pre.code {
+    margin: 0;
+    padding: 14px 16px;
+    background: var(--term-bg);
+    border-radius: 10px;
+    overflow-x: auto;
+    border: 1px solid var(--rand);
+}
+pre.code code { color: #7dd3fc; white-space: pre; }
+pre.code.klein { font-size: .85rem; }
+
+
+/* ---------- 7. REDE ---------- */
+
+.netz-layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.netz-bild {
+    background: var(--karte);
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    padding: 10px;
+}
+
+#netz-svg { width: 100%; height: auto; display: block; }
+
+.leitungen line {
+    stroke: var(--text-2);
+    stroke-opacity: .45;
+    stroke-width: 3;
+}
+/* Os "dados" a passar: tracinhos que andam ao longo da linha */
+.leitungen line {
+    stroke-dasharray: 6 10;
+    animation: datenfluss 1.2s linear infinite;
+}
+.leitungen line.aktiv {
+    stroke: var(--akzent);
+    stroke-opacity: 1;
+    stroke-width: 4;
+    animation-duration: .5s;
+}
+
+.zone { fill: var(--text-2); font: 600 14px var(--mono); }
+.zonen-linie { stroke: var(--rand); stroke-dasharray: 4 6; }
+
+.geraet { cursor: pointer; outline: none; }
+.geraet circle {
+    fill: var(--bg-2);
+    stroke: var(--rand);
+    stroke-width: 2;
+    transition: stroke .2s, fill .2s;
+}
+.geraet-icon { font-size: 30px; text-anchor: middle; }
+.geraet-name {
+    fill: var(--text);
+    font: 600 16px var(--font);
+    text-anchor: middle;
+}
+.geraet:hover circle,
+.geraet:focus-visible circle {
+    stroke: var(--akzent);
+}
+.geraet.aktiv circle {
+    stroke: var(--akzent);
+    stroke-width: 3;
+    fill: color-mix(in srgb, var(--akzent) 18%, var(--bg-2));
+    filter: drop-shadow(0 0 10px var(--akzent));
+}
+
+.netz-info {
+    background: var(--karte);
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    padding: 24px;
+    min-height: 300px;
+}
+.netz-info h4 { color: var(--akzent); font-size: .95rem; margin: 16px 0 6px; }
+.netz-info p { margin: 0; }
+.netz-kopf { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.netz-kopf h3 { margin: 0; }
+.netz-hinweis { color: var(--text-2); }
+
+
+/* ---------- 8. TERMINAL ---------- */
+
+.terminal-fenster {
+    background: var(--term-bg);
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--schatten);
+    font-family: var(--mono);
+    font-size: .95rem;
+    color: #e2e8f0;             /* o terminal é sempre escuro, por isso texto claro fixo */
+    cursor: text;
+}
+
+.terminal-leiste {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #1e293b;
+}
+.punkt { width: 12px; height: 12px; border-radius: 50%; }
+.punkt.rot { background: #ef4444; }
+.punkt.gelb { background: #f59e0b; }
+.punkt.gruen { background: #22c55e; }
+.terminal-titel { color: #94a3b8; font-size: .8rem; margin-left: 8px; }
+
+.terminal-ausgabe {
+    height: 320px;
+    overflow-y: auto;
+    padding: 16px 18px 0;
+}
+.zeile { white-space: pre-wrap; min-height: 1.4em; }
+.zeile.befehl { color: #fde68a; }
+.zeile.ok { color: #4ade80; }
+.zeile.kommentar { color: #64748b; }
+.zeile.fehler { color: #f87171; }
+
+.terminal-eingabe {
+    display: flex;
+    gap: 8px;
+    padding: 6px 18px 16px;
+}
+.prompt { color: #38bdf8; white-space: nowrap; }
+.terminal-eingabe input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    color: #e2e8f0;
+    font: inherit;
+    caret-color: #38bdf8;
+}
+.terminal-eingabe input:focus { outline: none; }
+
+.befehl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.befehl-chips button {
+    font-family: var(--mono);
+    font-size: .85rem;
+    background: var(--karte);
+    border: 1px solid var(--rand);
+    color: var(--akzent);
+    padding: 5px 12px;
+    border-radius: 8px;
+}
+.befehl-chips button:hover { border-color: var(--akzent); }
+
+
+/* ---------- 9. PERCURSO ---------- */
+
+.zeitleiste {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 28px;
+    position: relative;
+}
+/* a linha vertical */
+.zeitleiste::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(var(--akzent), var(--rand));
+}
+.zeit-eintrag { position: relative; padding-bottom: 28px; }
+/* o ponto de cada entrada */
+.zeit-eintrag::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--akzent);
+}
+.zeit-eintrag.ausbildung::before { border-color: var(--gelb); }
+.zeit-eintrag.ziel::before {
+    border-color: var(--gruen);
+    background: var(--gruen);
+    animation: puls 2s infinite;
+}
+.zeit-eintrag h3 { font-size: 1.1rem; margin: 2px 0; }
+.zeit-eintrag p { margin: 0; color: var(--text-2); }
+.zeit { font-family: var(--mono); font-size: .85rem; color: var(--akzent) !important; }
+.ort { font-style: italic; }
+
+.werdegang-extra {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 20px;
+}
+.sprachen { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 0; }
+.sprachen dt { font-weight: 600; }
+.sprachen dd { margin: 0; color: var(--text-2); }
+.staerken { margin: 0; padding-left: 20px; color: var(--text-2); }
+
+/* ---------- 10. CONTACTO E FOOTER ---------- */
+
+.kontakt { text-align: center; }
+.kontakt > p { color: var(--text-2); margin: 0 auto 28px; max-width: 560px; }
+.kontakt-mail { font-family: var(--mono); margin-top: 20px !important; }
+
+footer {
+    border-top: 1px solid var(--rand);
+    padding: 30px 5%;
+    text-align: center;
+    color: var(--text-2);
+    font-size: .9rem;
+}
+footer p { margin: 4px 0; }
+
+.nach-oben {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--akzent);
+    color: var(--bg);
+    font-size: 1.3rem;
+    text-decoration: none;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity .3s, transform .3s;
+}
+.nach-oben.sichtbar { opacity: 1; pointer-events: auto; transform: none; }
+
+
+/* ---------- 11. ANIMAÇÕES ----------
+   @keyframes define os passos de uma animação. */
+
+/* Aparecer ao fazer scroll (classe .reveal posta pelo JS) */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.sichtbar { opacity: 1; transform: none; }
+
+@keyframes einblenden {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes puls {
+    0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--gruen) 70%, transparent); }
+    70%  { box-shadow: 0 0 0 10px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes drehen { to { transform: rotate(360deg); } }
+@keyframes blinken { 50% { opacity: 0; } }
+@keyframes schweben {
+    from { transform: translate(0, 0); }
+    to   { transform: translate(-20px, 15px); }
+}
+@keyframes datenfluss { to { stroke-dashoffset: -32; } }
+@keyframes aufklappen {
+    from { opacity: 0; transform: scale(.96); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Acessibilidade: quem pediu ao sistema "menos movimento" não vê animações. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+}
+
+
+/* ---------- 12. TELEMÓVEL E TABLET ----------
+   @media (max-width: X) = "só quando o ecrã tiver no máximo X de largura". */
+
+@media (max-width: 980px) {
+    .menu-button { display: block; }
+
+    /* O menu vira uma caixa que cai do header */
+    nav {
+        position: absolute;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        padding: 12px 5% 20px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--rand);
+        display: none;
+    }
+    nav.offen { display: flex; }
+    nav a { padding: 12px; }
+
+    .hero-inhalt { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+    .hero-foto { order: -1; width: min(220px, 60vw); }   /* foto em cima */
+    .hero-beschreibung { margin-left: auto; margin-right: auto; }
+    .buttons { justify-content: center; }
+    .fakten { grid-template-columns: repeat(2, 1fr); margin-top: 40px; }
+
+    .netz-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+    :root { --header-h: 64px; }
+    .logo { font-size: .95rem; }
+    .sprachwahl button { padding: 5px 7px; }
+    .abschnitt { padding: 70px 5%; }
+    .dialog-paar,
+    .werdegang-extra { grid-template-columns: 1fr; }
+    dialog { padding: 24px 18px; }
+    .terminal-ausgabe { height: 280px; font-size: .85rem; }
+    .prompt { font-size: .8rem; }
+    .geraet-name { font-size: 22px; }   /* o SVG encolhe, por isso o texto tem de ser maior */
+}
