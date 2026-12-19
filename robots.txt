@@ -1,0 +1,6 @@
+# robots.txt – diz aos robôs de pesquisa (Google, Bing...) o que podem ler.
+# "Allow: /" = podem ler tudo. A última linha diz onde está o mapa do site.
+User-agent: *
+Allow: /
+
+Sitemap: https://franciscoribeiro-it.ch/sitemap.xml

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+
+<!--
+    ============================================================
+    SITE V3 – "o site como projeto de informática"
+    Comentários em português para aprenderes. Não aparecem no site.
+
+    Ficheiros:
+      index.html      → a estrutura (este ficheiro)
+      css/style.css   → o design (cores, layout, animações)
+      js/daten.js     → os DADOS: textos em EN/PT, projetos, rede, terminal
+      js/script.js    → a LÓGICA: idioma, tema, terminal, rede, animações
+      robots.txt / sitemap.xml → ajudam o Google a encontrar o site
+
+    Ideia principal: separar DADOS de LÓGICA. Se quiseres mudar um
+    texto de um projeto, mexes só no daten.js, nunca no script.js.
+
+    Os textos em ALEMÃO estão aqui no HTML. O script lê-os no início
+    e guarda-os, por isso só precisamos de escrever EN e PT no daten.js.
+    Cada elemento traduzível tem data-i18n="nome-da-chave".
+    ============================================================
+-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO: título e descrição são o que o Google mostra nos resultados. -->
+    <title>Francisco Ribeiro – Lehrstelle ICT-Fachmann EFZ ab Sommer 2027</title>
+    <meta name="description" content="Francisco Ribeiro sucht eine Lehrstelle als ICT-Fachmann EFZ ab Sommer 2027. Projekte aus dem IT-Praktikum: Arbeitsplätze, Backups, MFA sowie Hyper-V und Netzwerktechnik.">
+    <meta name="author" content="Francisco Ribeiro">
+
+    <!-- SEO: o endereço "oficial" da página (evita conteúdo duplicado). -->
+    <link rel="canonical" href="https://franciscoribeiro-it.ch/">
+
+    <!-- Open Graph: o que aparece quando alguém partilha o link (WhatsApp, LinkedIn...). -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Francisco Ribeiro – Angehender ICT-Fachmann EFZ">
+    <meta property="og:description" content="Auf Lehrstellensuche – Sommer 2027. Projekte, interaktives Netzwerk und PowerShell-Terminal.">
+    <meta property="og:url" content="https://franciscoribeiro-it.ch/">
+    <meta property="og:image" content="https://franciscoribeiro-it.ch/bilder/meinbild.jpg">
+
+    <!-- Cor da barra do browser no telemóvel. -->
+    <meta name="theme-color" content="#0b1120">
+
+    <!-- Ícone do separador: um emoji desenhado em SVG, sem ficheiro extra. -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+
+    <!--
+        SEO: "dados estruturados" (JSON-LD). O Google lê isto e percebe
+        que a página é sobre uma PESSOA, com profissão e competências.
+        Não aparece no ecrã.
+    -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Francisco Ribeiro",
+        "url": "https://franciscoribeiro-it.ch/",
+        "image": "https://franciscoribeiro-it.ch/bilder/meinbild.jpg",
+        "jobTitle": "IT-Praktikant",
+        "worksFor": { "@type": "Organization", "name": "Typotex AG" },
+        "knowsAbout": ["Windows 11", "Hardware", "IT-Support", "Backup", "MFA", "Hyper-V", "Netzwerktechnik"],
+        "knowsLanguage": ["de", "pt", "en", "es"]
+    }
+    </script>
+
+    <!--
+        Este pequeno script corre ANTES de a página aparecer, para o tema
+        claro/escuro já estar certo e o ecrã não "piscar" a branco.
+        localStorage = memória do browser que fica guardada entre visitas.
+    -->
+    <script>
+        (function () {
+            // try/catch: alguns browsers (modo privado) bloqueiam o localStorage.
+            // Sem isto, um erro aqui parava o script e o site ficava sem tema.
+            let gespeichert = null;
+            try { gespeichert = localStorage.getItem("theme"); } catch (e) {}
+            const systemHell = window.matchMedia("(prefers-color-scheme: light)").matches;
+            document.documentElement.dataset.theme = gespeichert || (systemHell ? "light" : "dark");
+        })();
+    </script>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Ordem importa: primeiro os dados, depois a lógica que os usa. -->
+    <script src="js/daten.js" defer></script>
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <a href="#inhalt" class="skip-link" data-i18n="skip">Zum Inhalt springen</a>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="kopf">
+        <a href="#start" class="logo"><span class="logo-prompt">PS&gt;</span> Francisco<span class="cursor">_</span></a>
+
+        <nav id="hauptmenu" aria-label="Hauptmenü">
+            <a href="#projekte" data-i18n="nav.projekte">Projekte</a>
+            <a href="#netzwerk" data-i18n="nav.netzwerk">Netzwerk</a>
+            <a href="#terminal" data-i18n="nav.terminal">Terminal</a>
+            <a href="#werdegang" data-i18n="nav.werdegang">Werdegang</a>
+            <a href="#kontakt" data-i18n="nav.kontakt">Kontakt</a>
+        </nav>
+
+        <div class="werkzeuge">
+            <!--
+                Seletor de idioma. Cada botão guarda o idioma em data-lang.
+                aria-pressed diz ao leitor de ecrã qual está ativo.
+            -->
+            <div class="sprachwahl" role="group" aria-label="Sprache / Language / Idioma">
+                <button type="button" data-lang="de" aria-pressed="true">DE</button>
+                <button type="button" data-lang="en" aria-pressed="false">EN</button>
+                <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+            </div>
+
+            <button type="button" class="theme-button" aria-label="Hell / Dunkel">
+                <span class="icon-sonne" aria-hidden="true">☀️</span>
+                <span class="icon-mond" aria-hidden="true">🌙</span>
+            </button>
+
+            <button type="button" class="menu-button" aria-expanded="false" aria-controls="hauptmenu" aria-label="Menü">
+                <span aria-hidden="true">☰</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="inhalt">
+
+        <!-- ===================== 1. HERO ===================== -->
+        <section id="start" class="hero">
+            <!-- Fundo animado: uma grelha e "brilhos" feitos só com CSS. -->
+            <div class="hero-hintergrund" aria-hidden="true"></div>
+
+            <div class="hero-inhalt">
+                <div class="hero-text">
+                    <!-- O ponto verde pisca (animação "puls" no CSS). -->
+                    <p class="status"><span class="status-punkt" aria-hidden="true"></span><span data-i18n="hero.status">Auf Lehrstellensuche – Sommer 2027</span></p>
+
+                    <h1>Francisco Ribeiro</h1>
+
+                    <p class="hero-rolle" data-i18n="hero.rolle">Angehender ICT-Fachmann EFZ</p>
+
+                    <p class="hero-beschreibung" data-i18n="hero.text">
+                        Aktuell absolviere ich ein IT-Praktikum bei der Typotex AG. Meine Leidenschaft
+                        gilt der Systemadministration, Netzwerktechnik und IT-Sicherheit.
+                    </p>
+
+                    <div class="buttons">
+                        <a href="#projekte" class="button" data-i18n="hero.btn.projekte">Meine Projekte</a>
+                        <!-- "download" = o browser guarda o ficheiro em vez de o abrir. -->
+                        <a href="Lebenslauf_Francisco_Ribeiro.pdf" class="button button-rahmen" download data-i18n="hero.btn.cv">Lebenslauf herunterladen</a>
+                        <a href="#kontakt" class="button button-text" data-i18n="hero.btn.kontakt">Kontakt</a>
+                    </div>
+                </div>
+
+                <div class="hero-foto">
+                    <!-- O anel azul à volta roda devagar (animação "drehen"). -->
+                    <div class="foto-ring" aria-hidden="true"></div>
+                    <img src="bilder/meinbild.jpg" alt="Porträt von Francisco Ribeiro" width="560" height="560" data-i18n-alt="hero.alt">
+                </div>
+            </div>
+
+            <!-- Números rápidos: o recrutador vê logo o essencial. -->
+            <ul class="fakten">
+                <li><strong>EFZ</strong><span data-i18n="fakt.efz">Erstlehre mit Auszeichnung</span></li>
+                <li><strong>09.2026</strong><span data-i18n="fakt.praktikum">Start IT-Praktikum</span></li>
+                <li><strong>4</strong><span data-i18n="fakt.sprachen">Sprachen</span></li>
+                <li><strong>2027</strong><span data-i18n="fakt.ziel">Start Lehre</span></li>
+            </ul>
+        </section>
+
+
+        <!-- ===================== 2. PROJEKTE ===================== -->
+        <!--
+            Os cartões NÃO estão escritos aqui: o script.js cria-os a partir
+            da lista PROJEKTE no daten.js. Assim cada projeto existe num
+            só sítio, nas 3 línguas.
+            Ao clicar num cartão abre-se um <dialog> (janela) com os detalhes.
+        -->
+        <section id="projekte" class="abschnitt">
+            <p class="abschnitt-nummer">01</p>
+            <h2 class="titel" data-i18n="projekte.titel">Meine Projekte</h2>
+            <p class="abschnitt-intro" data-i18n="projekte.intro">
+                Was ich im Praktikum und in meinem eigenen Testlabor lerne. Klicken Sie auf ein Projekt,
+                um zu sehen, was ich schon gemacht habe und was ich noch lernen möchte.
+            </p>
+
+            <!--
+                Nota: o próprio site é um projeto que cresce. Quando mudares algo
+                importante, atualiza a versão e o mês aqui (nas 3 línguas, no daten.js).
+            -->
+            <p class="laufend" data-i18n-html="projekte.laufend">
+                <span aria-hidden="true">🚧</span> <strong>Diese Website ist selbst eines meiner Projekte.</strong>
+                Ich arbeite jeden Tag daran weiter: Mit allem, was ich im Praktikum und zu Hause lerne,
+                wird sie Schritt für Schritt besser. <span class="version">Version 3 · Dezember 2026</span>
+            </p>
+
+            <!-- Filtros: mostram só projetos de um tipo. -->
+            <div class="filter" role="group" aria-label="Filter">
+                <button type="button" class="aktiv" data-filter="alle" data-i18n="filter.alle">Alle</button>
+                <button type="button" data-filter="praktikum" data-i18n="filter.praktikum">Praktikum</button>
+                <button type="button" data-filter="lab" data-i18n="filter.lab">Homelab</button>
+            </div>
+
+            <ul class="projekt-gitter" id="projekt-liste">
+                <!-- preenchido pelo script.js -->
+            </ul>
+
+            <!--
+                <dialog> é um elemento HTML para janelas. showModal() abre-o
+                por cima da página e a tecla Esc fecha-o sozinha.
+            -->
+            <dialog id="projekt-dialog" aria-labelledby="dialog-titel">
+                <button type="button" class="dialog-zu" aria-label="Schliessen">✕</button>
+                <div id="dialog-inhalt"></div>
+            </dialog>
+        </section>
+
+
+        <!-- ===================== 3. NETZWERK ===================== -->
+        <!--
+            Um desenho SVG (gráfico vetorial). Cada aparelho é um <g>
+            (grupo) com role="button" e tabindex="0", para se poder
+            clicar com o rato OU escolher com Tab + Enter.
+            As linhas têm a classe "fluss": o CSS anima tracinhos que
+            parecem dados a passar.
+        -->
+        <section id="netzwerk" class="abschnitt">
+            <p class="abschnitt-nummer">02</p>
+            <h2 class="titel" data-i18n="netz.titel">Ein Firmennetzwerk – interaktiv</h2>
+            <p class="abschnitt-intro" data-i18n="netz.intro">
+                So ist ein typisches KMU-Netzwerk aufgebaut. Klicken Sie auf ein Gerät, um seine Funktion,
+                eine Beispielkonfiguration und das, was ich darüber gelernt habe, zu sehen.
+            </p>
+
+            <div class="netz-layout">
+                <div class="netz-bild">
+                    <svg id="netz-svg" viewBox="0 0 800 470" role="group" aria-label="Netzwerkplan">
+                        <!-- LINHAS (ficam por trás, por isso vêm primeiro) -->
+                        <g class="leitungen">
+                            <line x1="400" y1="60" x2="400" y2="160" data-von="internet" data-zu="firewall"/>
+                            <line x1="400" y1="160" x2="400" y2="265" data-von="firewall" data-zu="switch"/>
+                            <line x1="400" y1="265" x2="110" y2="395" data-von="switch" data-zu="server"/>
+                            <line x1="400" y1="265" x2="303" y2="395" data-von="switch" data-zu="client"/>
+                            <line x1="400" y1="265" x2="497" y2="395" data-von="switch" data-zu="nas"/>
+                            <line x1="400" y1="265" x2="690" y2="395" data-von="switch" data-zu="drucker"/>
+                        </g>
+
+                        <!-- Zonas (WAN / LAN) para mostrar a separação -->
+                        <text x="20" y="40" class="zone">WAN</text>
+                        <line x1="20" y1="110" x2="780" y2="110" class="zonen-linie"/>
+                        <text x="20" y="135" class="zone">LAN 192.168.10.0/24</text>
+
+                        <!-- APARELHOS: data-geraet liga ao objeto NETZWERK no daten.js -->
+                        <g class="geraet" data-geraet="internet" role="button" tabindex="0" transform="translate(400 60)">
+                            <circle r="36"/><text class="geraet-icon" dy="10">🌍</text><text class="geraet-name" dx="80" dy="6">Internet</text>
+                        </g>
+                        <g class="geraet" data-geraet="firewall" role="button" tabindex="0" transform="translate(400 160)">
+                            <circle r="36"/><text class="geraet-icon" dy="10">🛡️</text><text class="geraet-name" dx="80" dy="6">Firewall</text>
+                        </g>
+                        <g class="geraet" data-geraet="switch" role="button" tabindex="0" transform="translate(400 265)">
+                            <circle r="36"/><text class="geraet-icon" dy="10">🔀</text><text class="geraet-name" dx="76" dy="6">Switch</text>
+                        </g>
+                        <g class="geraet" data-geraet="server" role="button" tabindex="0" transform="translate(110 395)">
+                            <circle r="36"/><text class="geraet-icon" dy="10">🖥️</text><text class="geraet-name" dy="58">Windows Server</text>
+                        </g>
+                        <g class="geraet" data-geraet="client" role="button" tabindex="0" transform="translate(303 395)">
+                            <circle r="36"/><text class="geraet-icon" dy="10">💻</text><text class="geraet-name" dy="58">Client-PC</text>
+                        </g>
+                        <g class="geraet" data-geraet="nas" role="button" tabindex="0" transform="translate(497 395)">
+                            <circle r="36"/><text class="geraet-icon" dy="10">💾</text><text class="geraet-name" dy="58">NAS</text>
+                        </g>
+                        <g class="geraet" data-geraet="drucker" role="button" tabindex="0" transform="translate(690 395)">
+                            <circle r="36"/><text class="geraet-icon" dy="10">🖨️</text><text class="geraet-name" dy="58" data-i18n="netz.drucker">Drucker</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!--
+                    Painel de informação. aria-live="polite" faz o leitor de ecrã
+                    ler o texto novo quando muda (sem interromper).
+                -->
+                <aside class="netz-info" id="netz-info" aria-live="polite">
+                    <p class="netz-hinweis" data-i18n="netz.hinweis">👆 Wählen Sie ein Gerät im Netzwerkplan aus.</p>
+                </aside>
+            </div>
+        </section>
+
+
+        <!-- ===================== 4. TERMINAL ===================== -->
+        <!--
+            Um terminal "a fingir": não executa nada no computador de
+            ninguém. O script.js lê o que se escreve e responde com textos
+            que estão no daten.js. É seguro: usamos textContent, por isso
+            mesmo que alguém escreva código HTML, ele aparece como texto.
+        -->
+        <section id="terminal" class="abschnitt">
+            <p class="abschnitt-nummer">03</p>
+            <h2 class="titel" data-i18n="term.titel">PowerShell-Terminal</h2>
+            <p class="abschnitt-intro" data-i18n-html="term.intro">
+                Lernen Sie mich per Kommandozeile kennen. Tippen Sie <code>help</code> oder klicken Sie auf einen Befehl.
+            </p>
+
+            <div class="terminal-fenster">
+                <div class="terminal-leiste">
+                    <span class="punkt rot"></span><span class="punkt gelb"></span><span class="punkt gruen"></span>
+                    <span class="terminal-titel">Windows PowerShell – C:\Francisco</span>
+                </div>
+
+                <!-- role="log": área onde vão aparecendo linhas novas. -->
+                <div class="terminal-ausgabe" id="terminal-ausgabe" role="log" aria-live="polite"></div>
+
+                <form class="terminal-eingabe" id="terminal-form" autocomplete="off">
+                    <label for="terminal-input" class="prompt">PS C:\Francisco&gt;</label>
+                    <input id="terminal-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Befehl eingeben">
+                </form>
+            </div>
+
+            <!-- Botões de atalho: no telemóvel é chato escrever. -->
+            <div class="befehl-chips" id="befehl-chips">
+                <button type="button">whoami</button>
+                <button type="button">skills</button>
+                <button type="button">ziel</button>
+                <button type="button">projekte</button>
+                <button type="button">help</button>
+            </div>
+        </section>
+
+
+        <!-- ===================== 5. WERDEGANG ===================== -->
+        <section id="werdegang" class="abschnitt">
+            <p class="abschnitt-nummer">04</p>
+            <h2 class="titel" data-i18n="werdegang.titel">Mein Werdegang</h2>
+            <p class="abschnitt-intro" data-i18n="werdegang.intro">Vom Handwerk in die Informatik – Schritt für Schritt.</p>
+
+            <!-- Cronologia: <ol> porque a ordem importa. Criada pelo script.js (lista WERDEGANG). -->
+            <ol class="zeitleiste" id="zeitleiste"></ol>
+
+            <div class="werdegang-extra">
+                <div class="karte">
+                    <h3 data-i18n="sprachen.titel">Sprachen</h3>
+                    <dl class="sprachen">
+                        <dt data-i18n="sprache.pt">Portugiesisch</dt><dd data-i18n="niveau.mutter">Muttersprache</dd>
+                        <dt data-i18n="sprache.de">Deutsch</dt><dd data-i18n="niveau.sehrgut">Sehr gute Kenntnisse</dd>
+                        <dt data-i18n="sprache.en">Englisch</dt><dd data-i18n="niveau.schule">Schulkenntnisse</dd>
+                        <dt data-i18n="sprache.es">Spanisch</dt><dd data-i18n="niveau.grund">Grundkenntnisse</dd>
+                    </dl>
+                </div>
+                <div class="karte">
+                    <h3 data-i18n="staerken.titel">Stärken</h3>
+                    <ul class="staerken">
+                        <li data-i18n="staerke.1">Gutes technisches Verständnis</li>
+                        <li data-i18n="staerke.2">Hohe Lernbereitschaft</li>
+                        <li data-i18n="staerke.3">Präzises und selbständiges Arbeiten</li>
+                        <li data-i18n="staerke.4">Teamfähigkeit</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===================== 6. KONTAKT ===================== -->
+        <section id="kontakt" class="abschnitt kontakt">
+            <p class="abschnitt-nummer">05</p>
+            <h2 class="titel" data-i18n="kontakt.titel">Kontakt</h2>
+            <p data-i18n="kontakt.text">Ich freue mich über eine Einladung zum Schnuppern oder zu einem Gespräch.</p>
+
+            <div class="buttons zentriert">
+                <a href="mailto:franciscojmr98@gmail.com" class="button" data-i18n="kontakt.mail">E-Mail senden</a>
+                <a href="Lebenslauf_Francisco_Ribeiro.pdf" class="button button-rahmen" download data-i18n="hero.btn.cv">Lebenslauf herunterladen</a>
+            </div>
+            <p class="kontakt-mail">franciscojmr98@gmail.com</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© <span id="jahr">2026</span> Francisco Ribeiro</p>
+        <!-- O site em si é um projeto: dizemos com que foi feito. -->
+        <p data-i18n="footer.gebaut">Selbst gebaut mit HTML, CSS und JavaScript – ohne Frameworks.</p>
+    </footer>
+
+    <a href="#start" class="nach-oben" aria-label="Nach oben">↑</a>
+
+</body>
+
+</html>
